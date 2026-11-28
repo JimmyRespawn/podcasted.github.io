@@ -184,10 +184,17 @@ function updateShareUrl() {
   timeInput.setCustomValidity(includeTime && seconds === null ? t("Enter a time such as 12:30.") : "");
   const hosted = ["https:", "http:"].includes(location.protocol);
   document.getElementById("shareLocalNote").hidden = hosted;
-  const button = document.getElementById("copyShareButton");
-  button.disabled = !hosted || (includeTime && seconds === null);
-  if (!hosted || !shareTarget || (includeTime && seconds === null)) {
-    document.getElementById("shareUrl").value = "";
+  const copyButton = document.getElementById("copyShareButton");
+  const nativeButton = document.getElementById("nativeShareButton");
+  const urlInput = document.getElementById("shareUrl");
+  const canUseNativeShare = hosted && typeof navigator.share === "function";
+  const valid = hosted && Boolean(shareTarget) && (!includeTime || seconds !== null);
+  copyButton.disabled = !valid;
+  copyButton.setAttribute("appearance", canUseNativeShare ? "subtle" : "primary");
+  nativeButton.hidden = !canUseNativeShare;
+  nativeButton.disabled = !valid;
+  if (!valid) {
+    urlInput.value = "";
     return;
   }
   const url = new URL(location.href);
@@ -198,7 +205,7 @@ function updateShareUrl() {
     url.searchParams.set("episode", shareTarget.audioUrl);
     if (includeTime) url.searchParams.set("t", String(seconds));
   }
-  document.getElementById("shareUrl").value = url.href;
+  urlInput.value = url.href;
 }
 
 function openShareDialog(episode = null) {
@@ -238,6 +245,17 @@ function initializeEpisodeFeatures() {
       input.focus();
       input.select();
       document.getElementById("shareFeedback").textContent = t("Select and copy the link above.");
+    }
+  });
+  document.getElementById("nativeShareButton").addEventListener("click", async () => {
+    const url = document.getElementById("shareUrl").value;
+    if (!url) return;
+    const feedback = document.getElementById("shareFeedback");
+    feedback.textContent = "";
+    try {
+      await navigator.share({ title: shareTarget.title, url });
+    } catch (error) {
+      if (error.name !== "AbortError") feedback.textContent = t("Unable to share. Try copying the link.");
     }
   });
   window.addEventListener("podcastedlanguagechange", () => {

@@ -1,6 +1,10 @@
 // Interface strings only. Podcast metadata always stays in its original language.
 (() => {
   const ja = {
+    'Reset app':'アプリをリセット', 'Cancel':'キャンセル', 'Unable to reset the app.':'アプリをリセットできませんでした。',
+    'This clears your subscriptions, queue, playback progress, sleep timer, and preferences in this browser.':'このブラウザーに保存した登録番組、再生キュー、再生位置、スリープタイマー、設定が消去されます。',
+    'Custom duration':'時間を指定', 'Minutes':'分', 'Start timer':'タイマーを開始',
+    'Unable to share. Try copying the link.':'共有できませんでした。リンクをコピーしてください。',
     'Primary color':'メインカラー', 'Lighter shades are generated automatically.':'淡い色合いは自動的に生成されます。', 'Reset color':'色をリセット',
     'Focus search':'検索欄に移動',
     'Podcasted':'Podcasted', 'Podcasted logo':'Podcasted logo', 'Podcasted - Web Player':'Podcasted - Web Player',
@@ -24,7 +28,7 @@
     "Add episodes using the + button or from episode details.": "＋ボタンまたはエピソードの詳細から追加できます。",
     "Episodes play in order after the current episode ends.": "現在のエピソードが終わると、順番に再生します。",
     'Remove subscription':'登録を解除',
-    'Your subscriptions':'登録中の番組', 'Clear':'クリア', 'No subscriptions in this list.':'このリストに登録された番組はありません。',
+    'Your subscriptions':'登録中の番組', 'No subscriptions in this list.':'このリストに登録された番組はありません。',
     'Unable to read the subscriptions in this link.':'このリンクの登録番組リストを読み取れません。',
     "Search episode titles": "エピソードのタイトルを検索",
     "Sort episodes": "エピソードの並び順",
@@ -85,6 +89,10 @@
     'No description available for this episode.':'このエピソードには説明がありません。'
   };
   const fr = {
+    'Reset app':'Réinitialiser l’application', 'Cancel':'Annuler', 'Unable to reset the app.':'Impossible de réinitialiser l’application.',
+    'This clears your subscriptions, queue, playback progress, sleep timer, and preferences in this browser.':'Vos abonnements, votre file d’attente, votre progression, votre minuterie et vos préférences seront effacés de ce navigateur.',
+    'Custom duration':'Durée personnalisée', 'Minutes':'Minutes', 'Start timer':'Démarrer',
+    'Unable to share. Try copying the link.':'Impossible de partager. Essayez de copier le lien.',
     'Primary color':'Couleur principale', 'Lighter shades are generated automatically.':'Les teintes claires sont générées automatiquement.', 'Reset color':'Réinitialiser la couleur',
     'Focus search':'Activer la recherche',
     'Podcasted':'Podcasted', 'Podcasted logo':'Podcasted logo', 'Podcasted - Web Player':'Podcasted - Web Player',
@@ -108,7 +116,7 @@
     "Add episodes using the + button or from episode details.": "Ajoutez des épisodes avec le bouton + ou depuis leurs détails.",
     "Episodes play in order after the current episode ends.": "Les épisodes seront lus dans l’ordre après l’épisode en cours.",
     'Remove subscription':'Supprimer l’abonnement',
-    'Your subscriptions':'Vos abonnements', 'Clear':'Effacer', 'No subscriptions in this list.':'Aucun abonnement dans cette liste.',
+    'Your subscriptions':'Vos abonnements', 'No subscriptions in this list.':'Aucun abonnement dans cette liste.',
     'Unable to read the subscriptions in this link.':'Impossible de lire les abonnements de ce lien.',
     "Search episode titles": "Rechercher un titre d’épisode",
     "Sort episodes": "Trier les épisodes",
@@ -169,6 +177,10 @@
     'No description available for this episode.':'Aucune description disponible pour cet épisode.'
   };
   const zhHant = {
+    'Reset app':'重設應用程式', 'Cancel':'取消', 'Unable to reset the app.':'無法重設應用程式。',
+    'This clears your subscriptions, queue, playback progress, sleep timer, and preferences in this browser.':'這會清除目前瀏覽器中的訂閱、待播清單、播放進度、睡眠計時器和偏好設定。',
+    'Custom duration':'自訂時長', 'Minutes':'分鐘', 'Start timer':'開始計時',
+    'Unable to share. Try copying the link.':'無法分享，請試著複製連結。',
     'Primary color':'主色', 'Lighter shades are generated automatically.':'自動產生搭配的淺色。', 'Reset color':'恢復預設顏色',
     'Focus search':'聚焦搜尋框',
     'Podcasted':'Podcasted', 'Podcasted logo':'Podcasted logo', 'Podcasted - Web Player':'Podcasted - Web Player',
@@ -192,7 +204,7 @@
     "Add episodes using the + button or from episode details.": "使用＋按鈕或從單集詳情加入節目。",
     "Episodes play in order after the current episode ends.": "目前單集播放完畢後，將依序播放清單中的單集。",
     'Remove subscription':'移除訂閱',
-    'Your subscriptions':'你的訂閱', 'Clear':'清除', 'No subscriptions in this list.':'此列表沒有訂閱的節目。',
+    'Your subscriptions':'你的訂閱', 'No subscriptions in this list.':'此列表沒有訂閱的節目。',
     'Unable to read the subscriptions in this link.':'無法讀取此連結中的訂閱列表。',
     'Search episode titles':'搜尋單集標題', 'Sort episodes':'單集排序', 'Newest first':'由新到舊', 'Oldest first':'由舊到新',
     'Share podcast':'分享節目', 'Share episode':'分享單集', 'No matching episodes.':'找不到符合的單集。',
@@ -243,6 +255,10 @@
     'No description available for this episode.':'此單集沒有提供說明。'
   };
   const zhHans = {
+    'Reset app':'重置应用', 'Cancel':'取消', 'Unable to reset the app.':'无法重置应用。',
+    'This clears your subscriptions, queue, playback progress, sleep timer, and preferences in this browser.':'这会清除当前浏览器中的订阅、待播列表、播放进度、睡眠定时和偏好设置。',
+    'Custom duration':'自定义时长', 'Minutes':'分钟', 'Start timer':'开始计时',
+    'Unable to share. Try copying the link.':'无法分享，请试试复制链接。',
     'Primary color':'主色', 'Lighter shades are generated automatically.':'自动生成搭配的浅色。', 'Reset color':'恢复默认颜色',
     'Focus search':'聚焦搜索框',
     'Podcasted':'播客', 'Podcasted logo':'播客图标', 'Podcasted - Web Player':'播客 - 网页播放器',
@@ -257,7 +273,7 @@
     'Clear queue':'清空待播列表', 'Play queue':'播放待播列表', 'Your queue is empty':'待播列表为空',
     'Add episodes using the + button or from episode details.':'使用＋按钮或从单集详情加入节目。',
     'Episodes play in order after the current episode ends.':'当前单集播放结束后，将按顺序播放列表中的单集。',
-    'Remove subscription':'移除订阅', 'Your subscriptions':'你的订阅', 'Clear':'清除',
+    'Remove subscription':'移除订阅', 'Your subscriptions':'你的订阅',
     'No subscriptions in this list.':'此列表中没有订阅的节目。',
     'Unable to read the subscriptions in this link.':'无法读取此链接中的订阅列表。',
     'Search episode titles':'搜索单集标题', 'Sort episodes':'单集排序', 'Newest first':'从新到旧', 'Oldest first':'从旧到新',

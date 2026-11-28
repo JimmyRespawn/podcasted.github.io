@@ -1,4 +1,4 @@
-// Keep the latest imported list until the user clears it.
+// Keep the latest imported list and persist individual changes.
 const subscriptionStorageKey = "podcasted.subscriptions.v1";
 // Testing only: set to false to hide the channel Subscribe button for release.
 const SHOW_SUBSCRIBE_BUTTON = false;
@@ -49,14 +49,6 @@ function readLinkedSubscriptions() {
   catch { subscriptionImportError = true; }
 }
 
-function clearLinkedSubscriptions() {
-  linkedSubscriptions = null;
-  try { localStorage.removeItem(subscriptionStorageKey); } catch { /* Storage may be unavailable. */ }
-  subscriptionImportError = false;
-  removeSubscriptionUrlParameters();
-  showDiscover();
-}
-
 function removeSubscriptionUrlParameters() {
   const url = new URL(location.href);
   url.searchParams.delete("subs");
@@ -75,7 +67,7 @@ function removeLinkedSubscription(feedUrl) {
   persistLinkedSubscriptions();
   renderLinkedSubscriptions();
   const buttons = document.querySelectorAll("#subscriptionsList .subscription-remove");
-  (buttons[Math.min(index, buttons.length - 1)] || document.getElementById("clearSubscriptions")).focus();
+  (buttons[Math.min(index, buttons.length - 1)] || document.getElementById("searchInput")).focus();
 }
 
 function persistLinkedSubscriptions() {
@@ -118,7 +110,6 @@ function hideLinkedSubscriptions() {
   subscriptionRequests.forEach(controller => controller.abort());
   subscriptionRequests = [];
   document.getElementById("subscriptionsPanel").hidden = true;
-  document.getElementById("clearSubscriptions").hidden = true;
   document.getElementById("subscriptionStatus").hidden = true;
 }
 
@@ -130,7 +121,6 @@ function renderLinkedSubscriptions() {
   if (linkedSubscriptions === null) return;
   const generation = subscriptionGeneration;
   document.getElementById("subscriptionsPanel").hidden = false;
-  document.getElementById("clearSubscriptions").hidden = false;
   document.getElementById("searchEmptyState").hidden = true;
   document.getElementById("subscriptionsEmpty").hidden = linkedSubscriptions.length > 0;
   const list = document.getElementById("subscriptionsList");
@@ -209,7 +199,6 @@ function initializeSubscriptions() {
   readLinkedSubscriptions();
   updateSubscribeButton();
   document.getElementById("subscribePodcastButton").addEventListener("click", toggleCurrentSubscription);
-  document.getElementById("clearSubscriptions").addEventListener("click", clearLinkedSubscriptions);
   window.addEventListener("hashchange", () => { readLinkedSubscriptions(); showDiscover(); });
   window.addEventListener("podcastedlanguagechange", () => {
     updateSubscribeButton();

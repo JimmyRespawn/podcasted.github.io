@@ -6,6 +6,7 @@ let playingEpisode = null;
 let visibleEpisode = null;
 const episodeCatalog = new Map();
 let pendingPlaybackPosition = null;
+let resettingApp = false;
 const playbackStorageKey = "podcasted.playback.v1";
 
 function readPlaybackState() {
@@ -17,6 +18,7 @@ function readPlaybackState() {
 }
 
 function savePlaybackState() {
+  if (resettingApp) return;
   const player = document.getElementById("player");
   if (!player.getAttribute("src") || pendingPlaybackPosition !== null) return;
   try {
@@ -98,6 +100,41 @@ function navigatePage(direction) {
 }
 
 document.addEventListener("DOMContentLoaded", async function () {
+  const resetDialog = document.getElementById("resetAppDialog");
+  const resetError = document.getElementById("resetAppError");
+  document.getElementById("resetAppButton").addEventListener("click", () => {
+    resetError.hidden = true;
+    resetDialog.showModal();
+  });
+  document.getElementById("cancelResetApp").addEventListener("click", () => resetDialog.close());
+  document.getElementById("resetAppForm").addEventListener("submit", event => {
+    event.preventDefault();
+    resettingApp = true;
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith("podcasted.")) localStorage.removeItem(key);
+      }
+      // Clear links that would immediately re-import subscriptions or reopen an episode.
+      const url = new URL(location.href);
+      for (const key of ["subs", "podurl", "play", "episode", "t"]) url.searchParams.delete(key);
+      const fragment = new URLSearchParams(url.hash.slice(1));
+      if (fragment.has("subs")) {
+        fragment.delete("subs");
+        url.hash = fragment.toString();
+      }
+      history.replaceState(null, "", url.href);
+      location.reload();
+    } catch {
+      resettingApp = false;
+      resetError.hidden = false;
+    }
+  });
+
+  if (/\bAndroid\b/i.test(navigator.userAgent) || navigator.userAgentData?.platform === "Android") {
+    const downloadLink = document.querySelector('.settings-about a[href^="https://apps.microsoft.com/"]');
+    downloadLink.href = "https://play.google.com/store/apps/details?id=com.linjimi.podcasted";
+  }
+
   await Promise.all(["fluent-button", "fluent-text-input", "fluent-dropdown", "fluent-listbox", "fluent-option", "fluent-slider"].map(tag => customElements.whenDefined(tag)));
   // Wait for v3 dropdown option slots before restoring saved control values.
   await new Promise(resolve => requestAnimationFrame(resolve));
@@ -524,8 +561,7 @@ function updatePlayerInfo() {
   const cover = document.getElementById("playerCover");
   cover.hidden = !playingPodcastInfo?.cover;
   if (playingPodcastInfo?.cover) cover.src = playingPodcastInfo.cover;
-  document.getElementById("playerSubtitle").textContent = playingPodcastInfo
-    ? `${playingPodcastInfo.title} · ${playingPodcastInfo.author}` : t("Podcasted");
+  document.getElementById("playerSubtitle").textContent = playingPodcastInfo?.title || t("Podcasted");
   ["currentEpisodeTitle", "playerSubtitle"].forEach(id => {
     const canOpen = id === "currentEpisodeTitle" ? Boolean(playingEpisode?.audioUrl) : Boolean(playingPodcastInfo?.feedUrl);
     const link = document.getElementById(id);
@@ -1003,6 +1039,27 @@ function showDiscover(addHistory = true) {
   renderLinkedSubscriptions();
 }
 
+function moveNavIndicator(selected) {
+  const indicator = document.querySelector(".nav-indicator");
+  if (selected && indicator.parentElement === selected && !indicator.hidden) return;
+  const from = indicator.getBoundingClientRect();
+  indicator.getAnimations().forEach(animation => animation.cancel());
+  indicator.hidden = !selected;
+  if (!selected) return;
+  selected.appendChild(indicator);
+  const to = indicator.getBoundingClientRect();
+  if (!from.width || !to.width || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const dx = from.left + from.width / 2 - to.left - to.width / 2;
+  const dy = from.top + from.height / 2 - to.top - to.height / 2;
+  const horizontal = Math.abs(dx) > Math.abs(dy);
+  indicator.animate([
+    { transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width}, ${from.height / to.height})` },
+    { transform: `translate(${dx * 0.4}px, ${dy * 0.4}px) scale(${horizontal ? 2 : 1}, ${horizontal ? 1 : 1.65})`, offset: 0.55 },
+    { transform: "none" }
+  ], { duration: 280, easing: "cubic-bezier(.3,0,.15,1)" });
+}
+
 function setNavigationView(view) {
   resetMobileHeader();
   hideLinkedSubscriptions();
@@ -1015,6 +1072,7 @@ function setNavigationView(view) {
     if (view === name) item.setAttribute("aria-current", "page");
     else item.removeAttribute("aria-current");
   });
+  moveNavIndicator(document.querySelector('.sidebar .nav-item[aria-current="page"]'));
 }
 
 function showSettings(addHistory = true) {
